@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CRM - Salão Lucrativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0d0d0d;
+  --dark:#141414;
+  --dark2:#1c1c1c;
+  --gold:#c9a227;
+  --goldL:#e8c547;
+  --goldD:#9a7a1a;
+  --goldBg:rgba(201,162,39,.10);
+  --white:#ffffff;
+  --off:#f9f8f6;
+  --gray:#f1f0ee;
+  --border:#e5e3de;
+  --borderD:#2a2a2a;
+  --text:#1a1a1a;
+  --sub:#6b7280;
+}
+body{font-family:'Poppins',sans-serif;background:var(--off);color:var(--text);}
+a{text-decoration:none;}
+button,input,select,textarea{font-family:'Poppins',sans-serif;}
+
+/* ── LOGIN ── */
+#login{display:flex;min-height:100vh;}
+#login-left{flex:1;background:linear-gradient(160deg,var(--dark) 0%,#1a1400 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  padding:48px;position:relative;overflow:hidden;}
+.circle{position:absolute;border-radius:50%;border:1px solid rgba(201,162,39,.08);}
+.c1{width:400px;height:400px;top:-100px;left:-100px;}
+.c2{width:600px;height:600px;top:-200px;left:-200px;}
+.c3{width:300px;height:300px;bottom:-80px;right:-80px;}
+.logo-big{text-align:center;line-height:1;}
+.logo-salao{font-size:58px;font-weight:900;font-style:normal;
+  background:linear-gradient(135deg,#2a1f00 0%,#c9a227 50%,#e8c547 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px;}
+.logo-luc{font-size:30px;font-weight:800;font-style:italic;
+  background:linear-gradient(135deg,#1a1200 0%,#c9a227 60%,#f0d060 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;margin-top:-6px;}
+.login-tag{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;margin-top:28px;text-align:center;}
+.login-sub{color:#5a5040;font-size:11px;margin-top:6px;text-align:center;}
+
+#login-right{width:420px;background:var(--white);display:flex;align-items:center;
+  justify-content:center;padding:48px;flex-shrink:0;}
+.login-box{width:100%;}
+.login-box h2{font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px;}
+.login-box p{font-size:13px;color:var(--sub);margin-bottom:32px;}
+.lbl{font-size:10px;font-weight:700;color:var(--sub);display:block;margin-bottom:5px;
+  text-transform:uppercase;letter-spacing:.5px;}
+.login-input{width:100%;border:1.5px solid var(--border);border-radius:10px;
+  padding:12px 14px;font-size:14px;color:var(--text);outline:none;
+  transition:.2s;margin-bottom:14px;}
+.login-input:focus{border-color:var(--gold);}
+.pass-wrap{position:relative;margin-bottom:6px;}
+.pass-wrap input{width:100%;border:1.5px solid var(--border);border-radius:10px;
+  padding:12px 80px 12px 14px;font-size:14px;color:var(--text);outline:none;}
+.pass-wrap input:focus{border-color:var(--gold);}
+.show-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:var(--sub);font-size:11px;font-weight:600;}
+.hint{font-size:11px;color:var(--sub);margin-bottom:20px;margin-top:8px;}
+.hint b{color:var(--text);}
+.err{font-size:12px;color:#dc2626;font-weight:600;margin-bottom:12px;}
+.btn-login{width:100%;background:linear-gradient(135deg,var(--goldD),var(--gold),var(--goldL));
+        color:var(--black);border:none;border-radius:10px;padding:13px;font-weight:800;
+  font-size:15px;cursor:pointer;letter-spacing:.3px;transition:.2s;}
+.btn-login:hover{opacity:.9;transform:translateY(-1px);}
+.hint{display:none;}
+
+/* ── APP ── */
+#app{display:none;min-height:100vh;flex-direction:row;}
+#app.active{display:flex;}
+
+/* SIDEBAR */
+aside{width:230px;background:#f0ede8;display:flex;flex-direction:column;flex-shrink:0;border-right:1px solid var(--border);}
+.sb-logo{padding:26px 20px 20px;border-bottom:1px solid var(--border);}
+.sb-logo .logo-salao{font-size:26px;}
+.sb-logo .logo-luc{font-size:14px;letter-spacing:3px;}
+.sb-crm{font-size:9px;color:#9a8a70;text-align:center;margin-top:6px;letter-spacing:1px;text-transform:uppercase;}
+nav{padding:14px 10px;flex:1;}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;
+  border-radius:8px;border:none;cursor:pointer;font-size:13px;margin-bottom:3px;
+  text-align:left;transition:.15s;border-left:3px solid transparent;font-weight:500;
+  background:transparent;color:#8a7a60;}
+.nav-btn.active{background:var(--goldBg);color:var(--goldD);font-weight:700;border-left-color:var(--gold);}
+.nav-btn:hover:not(.active){color:var(--goldD);background:rgba(201,162,39,.06);}
+.sb-footer{padding:16px 20px;border-top:1px solid var(--border);}
+.sb-footer .lbl2{font-size:9px;color:#9a8a70;text-transform:uppercase;letter-spacing:.5px;}
+.sb-count{font-size:26px;font-weight:800;color:var(--goldD);line-height:1.2;margin-top:2px;}
+.btn-sair{margin-top:10px;width:100%;background:transparent;border:1px solid var(--border);
+  color:#9a8a70;border-radius:7px;padding:6px;font-size:11px;cursor:pointer;}
+.btn-sair:hover{border-color:var(--goldD);color:var(--goldD);}
+
+/* MAIN */
+main{flex:1;padding:28px;overflow-y:auto;}
+.page{display:none;}
+.page.active{display:block;}
+.page-title{font-size:22px;font-weight:800;color:var(--text);margin:0;}
+.page-sub{font-size:13px;color:var(--sub);margin-top:4px;margin-bottom:24px;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-bottom:24px;}
+.kpi-card{background:var(--white);border-radius:12px;padding:18px 16px;
+  border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.kpi-label{font-size:10px;color:var(--sub);font-weight:700;text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:8px;}
+.kpi-val{font-size:28px;font-weight:800;}
+
+/* BARS */
+.card-box{background:var(--white);border-radius:12px;padding:20px;border:1px solid var(--border);
+  margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.card-title{font-weight:700;font-size:14px;color:var(--text);margin-bottom:16px;}
+.bar-row{margin-bottom:12px;}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
+.bar-track{background:var(--gray);border-radius:6px;height:7px;}
+.bar-fill{height:100%;border-radius:6px;transition:.4s;}
+
+/* ORIGEM CHIPS */
+.origem-grid{display:flex;gap:10px;flex-wrap:wrap;}
+.origem-chip{background:var(--gray);border:1px solid var(--border);border-radius:10px;
+  padding:12px 18px;text-align:center;min-width:85px;}
+.origem-num{font-weight:800;font-size:22px;color:var(--gold);}
+.origem-label{font-size:11px;color:var(--sub);margin-top:3px;}
+
+/* KANBAN */
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;}
+.k-col{min-width:182px;flex:0 0 182px;background:var(--white);border-radius:12px;
+  padding:12px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.k-header{display:flex;align-items:center;gap:6px;margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--border);}
+.k-dot{width:8px;height:8px;border-radius:50%;}
+.k-label{font-weight:700;font-size:11px;color:var(--text);}
+.k-count{margin-left:auto;border-radius:20px;padding:1px 8px;font-size:10px;font-weight:700;}
+.k-card{background:var(--off);border-radius:8px;padding:10px;margin-bottom:8px;
+  cursor:grab;border:1px solid var(--border);border-left-width:3px;}
+.k-card:active{cursor:grabbing;opacity:.8;}
+.k-name{font-weight:700;font-size:12px;color:var(--text);}
+.k-empresa{font-size:11px;color:var(--sub);margin-top:2px;}
+.k-meta{font-size:10px;color:#aaa;margin-top:3px;}
+.k-actions{display:flex;gap:4px;margin-top:8px;}
+.k-edit{flex:1;background:var(--goldBg);color:var(--goldD);border:1px solid rgba(201,162,39,.25);
+  border-radius:5px;padding:3px 0;font-size:10px;cursor:pointer;font-weight:700;}
+.k-arr{background:var(--white);color:var(--sub);border:1px solid var(--border);
+  border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;}
+.k-empty{font-size:11px;color:#ccc;text-align:center;padding:10px 0;}
+
+/* LEADS TABLE */
+.tbl-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.tbl-actions{display:flex;gap:8px;}
+select.filter-sel{border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;
+  font-size:12px;color:var(--text);background:var(--white);cursor:pointer;}
+.btn-new{background:linear-gradient(135deg,var(--goldD),var(--gold));color:var(--black);
+  border:none;border-radius:8px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer;}
+.form-box{background:var(--white);border-radius:12px;padding:20px;margin-bottom:20px;
+  border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.form-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:16px;}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:12px;}
+.field label{font-size:10px;font-weight:700;color:var(--sub);display:block;margin-bottom:4px;
+  text-transform:uppercase;letter-spacing:.5px;}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text);
+  background:var(--white);outline:none;font-family:'Poppins',sans-serif;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);}
+.field textarea{resize:vertical;}
+.form-btns{display:flex;gap:8px;margin-top:14px;}
+.btn-save{background:linear-gradient(135deg,var(--goldD),var(--gold));color:var(--black);
+  border:none;border-radius:8px;padding:8px 20px;font-weight:700;font-size:13px;cursor:pointer;}
+.btn-cancel{background:var(--gray);color:var(--sub);border:1px solid var(--border);
+  border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;cursor:pointer;}
+.tbl-wrap{background:var(--white);border-radius:12px;border:1px solid var(--border);
+  overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{border-bottom:1.5px solid var(--border);}
+th{padding:10px 14px;text-align:left;font-weight:700;font-size:10px;color:var(--sub);
+  text-transform:uppercase;letter-spacing:.5px;background:var(--gray);}
+tbody tr{border-bottom:1px solid var(--border);}
+tbody tr:nth-child(even){background:var(--off);}
+td{padding:10px 14px;color:var(--sub);}
+td.nome{font-weight:700;color:var(--text);}
+.badge{border-radius:20px;padding:2px 10px;font-weight:700;font-size:11px;}
+.td-actions{display:flex;gap:5px;}
+.btn-edit{background:var(--goldBg);color:var(--goldD);border:1px solid rgba(201,162,39,.3);
+  border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;font-weight:700;}
+.btn-del{background:#fff1f2;color:#ef4444;border:none;border-radius:6px;
+  padding:4px 10px;font-size:11px;cursor:pointer;font-weight:700;}
+.empty-row td{padding:28px;text-align:center;color:#bbb;font-size:13px;}
+
+/* CADÊNCIA */
+.cad-timeline{position:relative;margin-bottom:28px;}
+.cad-line{position:absolute;left:27px;top:0;bottom:0;width:2px;background:var(--border);}
+.cad-item{display:flex;gap:18px;margin-bottom:16px;position:relative;}
+.cad-circle{width:54px;height:54px;border-radius:50%;flex-shrink:0;z-index:1;
+  background:linear-gradient(135deg,var(--dark),var(--goldD));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(154,122,26,.3);}
+.cad-dia-label{font-size:7px;color:var(--goldL);letter-spacing:.5px;text-transform:uppercase;}
+.cad-dia-num{font-size:17px;font-weight:800;color:var(--white);line-height:1.1;}
+.cad-card{background:var(--white);border-radius:12px;padding:14px 18px;flex:1;
+  border:1px solid var(--border);border-left:3px solid var(--gold);
+  box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.cad-top{display:flex;align-items:center;gap:10px;margin-bottom:5px;}
+.cad-acao{font-weight:700;font-size:14px;color:var(--text);}
+.cad-canal{background:var(--goldBg);color:var(--goldD);border-radius:20px;
+  padding:2px 10px;font-size:11px;font-weight:600;}
+.cad-desc{font-size:13px;color:var(--sub);line-height:1.6;margin:0;}
+.dicas-box{background:var(--dark);border-radius:12px;padding:22px;}
+.dicas-title{font-weight:800;font-size:14px;color:var(--gold);margin-bottom:14px;}
+.dica-item{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.dica-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:7px;flex-shrink:0;}
+.dica-text{font-size:13px;color:#7a6a40;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="login">
+  <div id="login-left">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="logo-big">
+      <div class="logo-salao">Salão</div>
+      <div class="logo-luc">LUCRATIVO</div>
+    </div>
+    <div class="login-tag">CRM Comercial</div>
+    <div class="login-sub">Gestão de leads e funil de vendas</div>
+  </div>
+  <div id="login-right">
+    <div class="login-box">
+      <h2>Bem-vindo de volta</h2>
+      <p>Faça login para acessar o sistema</p>
+      <label class="lbl">Usuário</label>
+      <input id="inp-user" class="login-input" placeholder="Digite seu usuário" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <label class="lbl">Senha</label>
+      <div class="pass-wrap">
+        <input id="inp-pass" type="password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')doLogin()"/>
+        <button class="show-btn" onclick="togglePass()">Mostrar</button>
+      </div>
+      <div id="login-err" class="err" style="display:none"></div>
+      <div class="hint">Usuário: <b>admin</b> &nbsp;·&nbsp; Senha: <b>salao2025</b></div>
+      <button class="btn-login" onclick="doLogin()">Entrar no Sistema</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sb-logo">
+      <div class="logo-big">
+        <div class="logo-salao">Salão</div>
+        <div class="logo-luc">LUCRATIVO</div>
+      </div>
+      <div class="sb-crm">CRM Comercial</div>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="setTab('dashboard',this)">Dashboard</button>
+      <button class="nav-btn" onclick="setTab('funil',this)">Funil</button>
+      <button class="nav-btn" onclick="setTab('leads',this)">Leads</button>
+      <button class="nav-btn" onclick="setTab('cadencia',this)">Cadência</button>
+    </nav>
+    <div class="sb-footer">
+      <div class="lbl2">Leads ativos</div>
+      <div class="sb-count" id="sb-ativos">0</div>
+      <button class="btn-sair" onclick="logout()">Sair do sistema</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub">Visão geral do seu comercial</div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="card-box">
+        <div class="card-title">Leads por etapa</div>
+        <div id="bars"></div>
+      </div>
+      <div class="card-box">
+        <div class="card-title">Leads por origem</div>
+        <div class="origem-grid" id="origens"></div>
+      </div>
+    </div>
+
+    <!-- FUNIL -->
+    <div id="page-funil" class="page">
+      <div class="page-title">Funil de Vendas</div>
+      <div class="page-sub">Arraste os cards ou use as setas para mover etapas</div>
+      <div class="kanban" id="kanban"></div>
+    </div>
+
+    <!-- LEADS -->
+    <div id="page-leads" class="page">
+      <div class="tbl-top">
+        <div>
+          <div class="page-title">Leads</div>
+          <div class="page-sub" style="margin-bottom:0">Gerencie todos os seus contatos</div>
+        </div>
+        <div class="tbl-actions">
+          <select class="filter-sel" id="filter-sel" onchange="renderLeads()">
+            <option value="todos">Todas as etapas</option>
+            <option value="prospeccao">Prospecção</option>
+            <option value="contato">1º Contato</option>
+            <option value="qualificado">Qualificado</option>
+            <option value="proposta">Proposta</option>
+            <option value="negociacao">Negociação</option>
+            <option value="ganho">Fechado</option>
+            <option value="perdido">Perdido</option>
+          </select>
+          <button class="btn-new" onclick="openForm()">+ Novo Lead</button>
+        </div>
+      </div>
+      <div id="form-wrap" style="display:none">
+        <div class="form-box">
+          <div class="form-title" id="form-title">Novo Lead</div>
+          <div class="form-grid">
+            <div class="field"><label>Nome *</label><input id="f-nome" placeholder="Ex: João Silva"/></div>
+            <div class="field"><label>Empresa</label><input id="f-empresa" placeholder="Nome da empresa"/></div>
+            <div class="field"><label>Telefone</label><input id="f-tel" placeholder="(11) 99999-9999"/></div>
+            <div class="field"><label>Origem</label>
+              <select id="f-origem">
+                <option>Indicação</option><option>Cold Call</option>
+                <option>WhatsApp</option><option>Instagram</option><option>LinkedIn</option>
+              </select>
+            </div>
+            <div class="field"><label>Etapa</label>
+              <select id="f-estagio">
+                <option value="prospeccao">Prospecção</option>
+                <option value="contato">1º Contato</option>
+                <option value="qualificado">Qualificado</option>
+                <option value="proposta">Proposta</option>
+                <option value="negociacao">Negociação</option>
+                <option value="ganho">Fechado</option>
+                <option value="perdido">Perdido</option>
+              </select>
+            </div>
+            <div class="field"><label>Data</label><input id="f-data" type="date"/></div>
+          </div>
+          <div class="field"><label>Observações</label>
+            <textarea id="f-obs" rows="2" placeholder="Anotações sobre o lead..."></textarea>
+          </div>
+          <div class="form-btns">
+            <button class="btn-save" onclick="saveLead()" id="btn-save-lbl">Adicionar lead</button>
+            <button class="btn-cancel" onclick="closeForm()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th><th>Empresa</th><th>Telefone</th>
+              <th>Origem</th><th>Etapa</th><th>Data</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CADÊNCIA -->
+    <div id="page-cadencia" class="page">
+      <div class="page-title">Cadência de Contato</div>
+      <div class="page-sub">Roteiro de abordagem para maximizar conversão</div>
+      <div class="cad-timeline">
+        <div class="cad-line"></div>
+        <div class="cad-item">
+          <div class="cad-circle"><div class="cad-dia-label">Dia</div><div class="cad-dia-num">1</div></div>
+          <div class="cad-card"><div class="cad-top"><span class="cad-acao">Ligação fria</span><span class="cad-canal">Telefone</span></div><p class="cad-desc">Apresentação de 2 minutos. Objetivo: despertar interesse e agendar conversa.</p></div>
+        </div>
+        <div class="cad-item">
+          <div class="cad-circle"><div class="cad-dia-label">Dia</div><div class="cad-dia-num">2</div></div>
+          <div class="cad-card"><div class="cad-top"><span class="cad-acao">WhatsApp</span><span class="cad-canal">WhatsApp</span></div><p class="cad-desc">Mensagem curta com apresentação e material ou link relevante para o lead.</p></div>
+        </div>
+        <div class="cad-item">
+          <div class="cad-circle"><div class="cad-dia-label">Dia</div><div class="cad-dia-num">5</div></div>
+          <div class="cad-card"><div class="cad-top"><span class="cad-acao">2º Contato</span><span class="cad-canal">Telefone</span></div><p class="cad-desc">Pergunte se recebeu, tire dúvidas e avance na qualificação do lead.</p></div>
+        </div>
+        <div class="cad-item">
+          <div class="cad-circle"><div class="cad-dia-label">Dia</div><div class="cad-dia-num">8</div></div>
+          <div class="cad-card"><div class="cad-top"><span class="cad-acao">Envio de valor</span><span class="cad-canal">WhatsApp</span></div><p class="cad-desc">Envie um case de sucesso, depoimento ou proposta de valor personalizada.</p></div>
+        </div>
+        <div class="cad-item">
+          <div class="cad-circle"><div class="cad-dia-label">Dia</div><div class="cad-dia-num">12</div></div>
+          <div class="cad-card"><div class="cad-top"><span class="cad-acao">Follow-up final</span><span class="cad-canal">Telefone</span></div><p class="cad-desc">Última tentativa. Deixe a porta aberta para o futuro, sem pressão.</p></div>
+        </div>
+      </div>
+      <div class="dicas-box">
+        <div class="dicas-title">Dicas para Cold Call</div>
+        <div class="dica-item"><div class="dica-dot"></div><div class="dica-text">Pesquise o nome da empresa e o segmento antes de ligar.</div></div>
+        <div class="dica-item"><div class="dica-dot"></div><div class="dica-text">Nos primeiros 10 segundos: se apresente, cite o negócio deles e faça uma pergunta.</div></div>
+        <div class="dica-item"><div class="dica-dot"></div><div class="dica-text">Se não atender, mande mensagem no WhatsApp logo em seguida.</div></div>
+        <div class="dica-item"><div class="dica-dot"></div><div class="dica-text">Nunca desista antes do 5º contato — a maioria converte a partir do 3º.</div></div>
+        <div class="dica-item"><div class="dica-dot"></div><div class="dica-text">Registre o resultado de cada ligação no CRM imediatamente.</div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── DADOS ──
+const STAGES = [
+  {id:"prospeccao", label:"Prospecção", color:"#94a3b8"},
+  {id:"contato",    label:"1º Contato", color:"#60a5fa"},
+  {id:"qualificado",label:"Qualificado",color:"#818cf8"},
+  {id:"proposta",   label:"Proposta",   color:"#c9a227"},
+  {id:"negociacao", label:"Negociação", color:"#fb923c"},
+  {id:"ganho",      label:"Fechado",    color:"#22c55e"},
+  {id:"perdido",    label:"Perdido",    color:"#f87171"},
+];
+const SOURCES = ["Indicação","Cold Call","WhatsApp","Instagram","LinkedIn"];
+
+let leads = JSON.parse(localStorage.getItem("crm_leads")||"null") || [
+  {id:1,nome:"João Silva",  empresa:"Tech Solutions",  origem:"Cold Call",estagio:"qualificado",telefone:"(11) 99999-0001",obs:"Interessado",     data:"2025-03-20"},
+  {id:2,nome:"Maria Souza", empresa:"Agência Criativa",origem:"Indicação",estagio:"proposta",   telefone:"(11) 99999-0002",obs:"Aguardando proposta",data:"2025-03-22"},
+  {id:3,nome:"Carlos Lima", empresa:"Construções LC",  origem:"Instagram", estagio:"contato",   telefone:"(11) 99999-0003",obs:"",                 data:"2025-03-25"},
+  {id:4,nome:"Ana Ferreira",empresa:"Consultoria AF",  origem:"WhatsApp",  estagio:"ganho",     telefone:"(11) 99999-0004",obs:"Fechado!",         data:"2025-03-18"},
+  {id:5,nome:"Pedro Alves", empresa:"Alves & Co",      origem:"Indicação", estagio:"negociacao",telefone:"(11) 99999-0005",obs:"Pediu desconto",   data:"2025-03-24"},
+];
+
+let editId = null;
+
+function save(){localStorage.setItem("crm_leads",JSON.stringify(leads));}
+function sColor(id){return(STAGES.find(s=>s.id===id)||{color:"#aaa"}).color;}
+function sLabel(id){return(STAGES.find(s=>s.id===id)||{label:id}).label;}
+function byStage(id){return leads.filter(l=>l.estagio===id);}
+
+// ── LOGIN ──
+function togglePass(){
+  const i=document.getElementById("inp-pass");
+  const b=document.querySelector(".show-btn");
+  i.type=i.type==="password"?"text":"password";
+  b.textContent=i.type==="password"?"Mostrar":"Ocultar";
+}
+function doLogin(){
+  const u=document.getElementById("inp-user").value.trim();
+  const p=document.getElementById("inp-pass").value;
+  const err=document.getElementById("login-err");
+  if(u==="admin"&&p==="salao2025"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").classList.add("active");
+    renderAll();
+  } else {
+    err.style.display="block";
+    err.textContent="Usuário ou senha incorretos.";
+  }
+}
+function logout(){
+  document.getElementById("login").style.display="flex";
+  document.getElementById("app").classList.remove("active");
+  document.getElementById("inp-user").value="";
+  document.getElementById("inp-pass").value="";
+  document.getElementById("login-err").style.display="none";
+}
+
+// ── TABS ──
+function setTab(id, btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById("page-"+id).classList.add("active");
+  btn.classList.add("active");
+  renderAll();
+}
+
+// ── RENDER ALL ──
+function renderAll(){
+  renderDashboard();
+  renderKanban();
+  renderLeads();
+  updateSidebar();
+}
+
+function updateSidebar(){
+  const ativos=leads.filter(l=>!["ganho","perdido"].includes(l.estagio)).length;
+  document.getElementById("sb-ativos").textContent=ativos;
+}
+
+// ── DASHBOARD ──
+function renderDashboard(){
+  const total=leads.length;
+  const ganhos=leads.filter(l=>l.estagio==="ganho").length;
+  const perdidos=leads.filter(l=>l.estagio==="perdido").length;
+  const ativos=leads.filter(l=>!["ganho","perdido"].includes(l.estagio)).length;
+  const taxa=total>0?Math.round((ganhos/total)*100):0;
+
+  document.getElementById("kpi-grid").innerHTML=[
+    {label:"Total de Leads",   val:total,    color:"#1a1a1a", border:"#e5e3de"},
+    {label:"Em Andamento",     val:ativos,   color:"#1a1a1a", border:"#e5e3de"},
+    {label:"Fechados",         val:ganhos,   color:"#1a1a1a", border:"#e5e3de"},
+    {label:"Perdidos",         val:perdidos, color:"#1a1a1a", border:"#e5e3de"},
+    {label:"Taxa de Conversão",val:taxa+"%", color:"#1a1a1a", border:"#e5e3de"},
+  ].map(k=>`
+    <div class="kpi-card" style="border-top:3px solid ${k.border}">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-val" style="color:${k.color}">${k.val}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("bars").innerHTML=STAGES.map(s=>{
+    const cnt=byStage(s.id).length;
+    const pct=total>0?(cnt/total)*100:0;
+    return`<div class="bar-row">
+      <div class="bar-top">
+        <span style="color:var(--text);font-weight:600;font-size:12px">${s.label}</span>
+        <span style="color:${s.color};font-weight:700;font-size:12px">${cnt}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="background:${s.color};width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("origens").innerHTML=SOURCES.map(s=>{
+    const cnt=leads.filter(l=>l.origem===s).length;
+    return`<div class="origem-chip">
+      <div class="origem-num">${cnt}</div>
+      <div class="origem-label">${s}</div>
+    </div>`;
+  }).join("");
+}
+
+// ── KANBAN ──
+let dragId=null;
+function renderKanban(){
+  document.getElementById("kanban").innerHTML=STAGES.map(s=>`
+    <div class="k-col" ondragover="event.preventDefault()" ondrop="dropCard('${s.id}')">
+      <div class="k-header">
+        <div class="k-dot" style="background:${s.color}"></div>
+        <span class="k-label">${s.label}</span>
+        <span class="k-count" style="background:${s.color}22;color:${s.color}">${byStage(s.id).length}</span>
+      </div>
+      ${byStage(s.id).map(l=>`
+        <div class="k-card" draggable="true" style="border-left-color:${s.color}"
+          ondragstart="dragId=${l.id}">
+          <div class="k-name">${l.nome}</div>
+          <div class="k-empresa">${l.empresa}</div>
+          <div class="k-meta">${l.origem} · ${l.data}</div>
+          <div class="k-actions">
+            <button class="k-edit" onclick="editLead(${l.id})">Editar</button>
+            <button class="k-arr" onclick="moveLead(${l.id},-1)">←</button>
+            <button class="k-arr" onclick="moveLead(${l.id},1)">→</button>
+          </div>
+        </div>
+      `).join("")}
+      ${byStage(s.id).length===0?'<div class="k-empty">Sem leads</div>':""}
+    </div>
+  `).join("");
+}
+function dropCard(stageId){
+  if(dragId){
+    leads=leads.map(l=>l.id===dragId?{...l,estagio:stageId}:l);
+    save();dragId=null;renderAll();
+  }
+}
+function moveLead(id,dir){
+  const cur=leads.find(l=>l.id===id)?.estagio;
+  const idx=STAGES.findIndex(s=>s.id===cur);
+  const next=STAGES[idx+dir];
+  if(next){leads=leads.map(l=>l.id===id?{...l,estagio:next.id}:l);save();renderAll();}
+}
+
+// ── LEADS TABLE ──
+function renderLeads(){
+  const f=document.getElementById("filter-sel")?.value||"todos";
+  const list=f==="todos"?leads:leads.filter(l=>l.estagio===f);
+  document.getElementById("tbl-body").innerHTML=list.length===0
+    ?`<tr class="empty-row"><td colspan="7">Nenhum lead encontrado.</td></tr>`
+    :list.map((l,i)=>`
+      <tr style="background:${i%2===0?"var(--white)":"var(--off)"}">
+        <td class="nome">${l.nome}</td>
+        <td>${l.empresa}</td>
+        <td>${l.telefone}</td>
+        <td>${l.origem}</td>
+        <td><span class="badge" style="background:${sColor(l.estagio)}22;color:${sColor(l.estagio)}">${sLabel(l.estagio)}</span></td>
+        <td style="color:#aaa;font-size:12px">${l.data}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn-edit" onclick="editLead(${l.id})">Editar</button>
+            <button class="btn-del" onclick="delLead(${l.id})">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+}
+
+// ── FORM ──
+function openForm(){
+  editId=null;
+  document.getElementById("form-title").textContent="Novo Lead";
+  document.getElementById("btn-save-lbl").textContent="Adicionar lead";
+  document.getElementById("f-nome").value="";
+  document.getElementById("f-empresa").value="";
+  document.getElementById("f-tel").value="";
+  document.getElementById("f-origem").value="Indicação";
+  document.getElementById("f-estagio").value="prospeccao";
+  document.getElementById("f-data").value=new Date().toISOString().split("T")[0];
+  document.getElementById("f-obs").value="";
+  document.getElementById("form-wrap").style.display="block";
+  document.getElementById("page-leads").classList.add("active");
+}
+function editLead(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  editId=id;
+  document.getElementById("form-title").textContent="Editar Lead";
+  document.getElementById("btn-save-lbl").textContent="Salvar alterações";
+  document.getElementById("f-nome").value=l.nome;
+  document.getElementById("f-empresa").value=l.empresa;
+  document.getElementById("f-tel").value=l.telefone;
+  document.getElementById("f-origem").value=l.origem;
+  document.getElementById("f-estagio").value=l.estagio;
+  document.getElementById("f-data").value=l.data;
+  document.getElementById("f-obs").value=l.obs;
+  document.getElementById("form-wrap").style.display="block";
+  // ir para aba leads
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById("page-leads").classList.add("active");
+  document.querySelectorAll(".nav-btn")[2].classList.add("active");
+}
+function closeForm(){
+  document.getElementById("form-wrap").style.display="none";
+  editId=null;
+}
+function saveLead(){
+  const nome=document.getElementById("f-nome").value.trim();
+  if(!nome)return alert("Informe o nome do lead.");
+  const lead={
+    id:editId||Date.now(),
+    nome,
+    empresa:document.getElementById("f-empresa").value,
+    telefone:document.getElementById("f-tel").value,
+    origem:document.getElementById("f-origem").value,
+    estagio:document.getElementById("f-estagio").value,
+    data:document.getElementById("f-data").value,
+    obs:document.getElementById("f-obs").value,
+  };
+  if(editId) leads=leads.map(l=>l.id===editId?lead:l);
+  else leads=[...leads,lead];
+  save();closeForm();renderAll();
+}
+function delLead(id){
+  if(confirm("Excluir este lead?"))
+  {leads=leads.filter(l=>l.id!==id);save();renderAll();}
+}
+
+// Init
+document.getElementById("f-data").value=new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>
